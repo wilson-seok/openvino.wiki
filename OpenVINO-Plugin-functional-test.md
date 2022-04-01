@@ -1,10 +1,12 @@
 Functional test is one of OpenVINO testing framework. It is used to verify public Inference Engine API. You can find high level description from https://github.com/openvinotoolkit/openvino/wiki/InferenceEngineTestsInfrastructure. Plugin tests are more dependent to plugin and it requires plugin runtime during the test. The test consists of several functional tests as below. If you are working on enabling new operation support in plugin, you need to check single layer test and add new test case.
-		a. Behavior test
-		b. Execution graph info
-		c. Low precision transformation
-		d. Ngraph conversion test
-		e. Single layer test
-		f. Subgraph test
+* Behavior test: Check basic behavior of plugin related IE API
+* Execution graph info: Check 
+* Low precision transformation
+* Ngraph conversion test
+* Single layer test: Check inference result of plugin about single op layer is same with reference or now.
+* Subgraph test
+
+
 	2. Let's dive into GPU plugin Functional test folder structure. All of them are under {OPENVINO_ROOT}/src/tests/functional folder.
 		a. Shared test classes folder is common test classes for all plugins.
 			i. src/tests/functional/shared_test_classes
