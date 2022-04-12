@@ -23,17 +23,29 @@ Conformance test provides plugin's real quality metric statistic. It executes si
 
 Functional test is using google gtest and you can use running options from gtest.
 * Full test
+> ```
 > $./gpuFuncTests
+> ```
 * Test case filtering with word
+> ```
 > $./gpuFuncTests --gtest_filter=*smoke*
+> ```
 * Test case filtering with test suite name
+> ```
 > $./gpuFuncTests --gtest_filter=*smoke_Convolution2D_ExplicitPadding*
+> ```
 * Test case filtering with test class name
+> ```
 > $./gpuFuncTests --gtest_filter=*ConvolutionLayerTest*
+> ```
 * Test case filtering with exclusion. Minus(-) option means excluding the test cases of following keyword.
+> ```
 > $./gpuFuncTests --gtest_filter=*smoke*:-*smoke_Convolution2D_ExplicitPadding*
+> ```
 * Test result output to file
+> ```
 > $./gpuFuncTests --gtest_filter=*smoke* --gtest_output=xml:TEST-gpuFuncTests.xml
+> ```
 
 Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure.
 > src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
