@@ -37,6 +37,7 @@ Functional test is using google gtest and you can use running options from gtest
 
 Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure.
 > src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
+
 `// Copyright (C) 2018-2022 Intel Corporation
 // SPDX-License-Identifier: Apache-2.0
 //
