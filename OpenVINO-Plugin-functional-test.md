@@ -6,6 +6,7 @@ Functional test is one of OpenVINO testing framework. It is used to verify publi
 * Subgraph test: Check inference result of plugin about combinations of single op layer
 
 
+
 Plugins Functional test folder structure are under {OPENVINO_ROOT}/src/tests/functional folder except Template plugin.
 * Shared test classes folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. Because the classes are designed for common usage in plugins, some plugin has own single layer test classes which are designed for specific plugin device.
 > src/tests/functional/shared_test_classes
@@ -18,19 +19,21 @@ Plugins Functional test folder structure are under {OPENVINO_ROOT}/src/tests/fun
 Conformance test provides plugin's real quality metric statistic. It executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
 > src/tests/functional/plugin/conformance
 
+
+
 Functional test is using google gtest and you can use running options from gtest.
 * Full test
 > $./gpuFuncTests
-		b. Test case filtering with word
-			i. >./gpuFuncTests --gtest_filter=*smoke*
-		c. Test case filtering with test suite name
-			i. >./gpuFuncTests --gtest_filter=*smoke_Convolution2D_ExplicitPadding*
-		d. Test case filtering with test class name
-			i. >./gpuFuncTests --gtest_filter=*ConvolutionLayerTest*
-		e. Test case filtering with exclusion. Minus(-) option means excluding the test cases of following keyword.
-			i. >./gpuFuncTests --gtest_filter=*smoke*:-*smoke_Convolution2D_ExplicitPadding*
-		f. Test result output to file
-			i. >./gpuFuncTests --gtest_filter=*smoke* --gtest_output=xml:TEST-gpuFuncTests.xml
-	4. Skip test config
-		a. Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure.
-		b. src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
+* Test case filtering with word
+> $./gpuFuncTests --gtest_filter=*smoke*
+* Test case filtering with test suite name
+> $./gpuFuncTests --gtest_filter=*smoke_Convolution2D_ExplicitPadding*
+* Test case filtering with test class name
+> $./gpuFuncTests --gtest_filter=*ConvolutionLayerTest*
+* Test case filtering with exclusion. Minus(-) option means excluding the test cases of following keyword.
+> $./gpuFuncTests --gtest_filter=*smoke*:-*smoke_Convolution2D_ExplicitPadding*
+* Test result output to file
+> $./gpuFuncTests --gtest_filter=*smoke* --gtest_output=xml:TEST-gpuFuncTests.xml
+
+Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure.
+> src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
