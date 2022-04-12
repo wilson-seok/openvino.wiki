@@ -47,7 +47,7 @@ Functional test is using google gtest and you can use running options from gtest
 > $./gpuFuncTests --gtest_filter=*smoke* --gtest_output=xml:TEST-gpuFuncTests.xml
 > ```
 
-Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure.
+Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure. Rule of filtering test case is similar with gtest_filter and you need to add `.` before * to avoid ignoring the * in parsing.
 > src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
 
 > ```
