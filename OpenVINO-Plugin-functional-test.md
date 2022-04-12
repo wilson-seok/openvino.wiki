@@ -38,12 +38,12 @@ Functional test is using google gtest and you can use running options from gtest
 Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure.
 > src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
 
-
+>'''
 > #include <vector>
 > #include <string>
-
+>
 > #include "functional_test_utils/skip_tests_config.hpp"
-
+>
 > std::vector<std::string> disabledTestPatterns() {
 >     return {
 >             //TODO: Issue: 34748
@@ -60,4 +60,4 @@ Each test case could be listed in skip test config. For example, specific test c
 >             R"(.*(PreprocessTest).*(SetMeanImagePreProcessSetBlob).*)",
 >             R"(.*(PreprocessTest).*(ReverseInputChannelsPreProcessGetBlob).*)",
 >             R"(.*(InferRequestPreprocessDynamicallyInSetBlobTest).*)",
-
+>'''
