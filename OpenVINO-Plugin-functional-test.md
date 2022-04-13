@@ -11,16 +11,16 @@ Functional test is one of OpenVINO testing framework. It is used to verify publi
 
 ## Source folder structure
 Plugins Functional test folder structure are under {OPENVINO_ROOT}/src/tests/functional folder except Template plugin.
-* Shared test classes folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. Because the classes are designed for common usage in plugins, some plugin has own single layer test classes which are designed for specific plugin device.
+* Shared test classes folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
 > src/tests/functional/shared_test_classes
 * Shared folder has gtest main and common test definitions for all plugins.
 > src/tests/functional/plugin/shared
-* GPU plugin folder consists of instances of common functional tests, single layer and subgraph tests.
- You can find instances of test classes from shared_test_classes for GPU plugin in below folder. If you want to add more test cases of some op single layer test, you can add them here.
+GPU plugin folder consists of instances of common functional tests, single layer and subgraph tests.
+* It is test case instances of shared_test_classes for GPU plugin test. If you want to add more test cases of some op single layer test using shared_test_classes, you can add them here.
 > src/tests/functional/plugin/gpu/shared_tests_instances
 * GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation.
 > src/tests/functional/plugin/gpu/single_layer_tests
-* Conformance test provides plugin's real quality metric statistic. It executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
+* Conformance test executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
 > src/tests/functional/plugin/conformance
 
 
