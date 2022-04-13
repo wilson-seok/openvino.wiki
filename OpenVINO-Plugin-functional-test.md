@@ -2,7 +2,7 @@ Functional test is one of OpenVINO testing framework. It is used to verify publi
 * Behavior test: Check basic behavior of plugin related IE API
 * Execution graph info: Check graph handling features of plugin
 * Low precision transformation: Check low precision transformation features in plugin
-* Single layer test: Check inference result of plugin about single op layer is same with reference or now.
+* Single layer test: Check inference result of plugin about single op layer is same with reference or not.
 * Subgraph test: Check inference result of plugin about combinations of single op layer
 
 
@@ -16,7 +16,7 @@ Plugins Functional test folder structure are under {OPENVINO_ROOT}/src/tests/fun
 > src/tests/functional/plugin/gpu/shared_tests_instances
 * GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation.
 > src/tests/functional/plugin/gpu/single_layer_tests
-Conformance test provides plugin's real quality metric statistic. It executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
+* Conformance test provides plugin's real quality metric statistic. It executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
 > src/tests/functional/plugin/conformance
 
 
