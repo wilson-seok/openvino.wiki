@@ -57,15 +57,15 @@ functional/plugin
 
 > ```
 > src/tests/functional/plugin/
-├── gpu
-│   ├── behavior
-│   ├── CMakeLists.txt
-│   ├── concurrency
-│   ├── dynamic_tests
-│   ├── remote_blob_tests
-│   ├── shared_tests_instances
-│   ├── single_layer_tests
-│   └── subgraph_tests
+> └── gpu
+>     ├── behavior
+>     ├── CMakeLists.txt
+>     ├── concurrency
+>     ├── dynamic_tests
+>     ├── remote_blob_tests
+>     ├── shared_tests_instances
+>     ├── single_layer_tests
+>     └── subgraph_tests
 > ```
 
 * It is test case instances of shared_test_classes for GPU plugin test. If you want to add more test cases of some op single layer test using shared_test_classes, you can add them here.
@@ -79,6 +79,9 @@ functional/plugin
 > ├── single_layer_tests
 > ├── skip_tests_config.cpp
 > └── subgraph_tests
+> ```
+
+> ```
 > // Example of test case instance
 > INSTANTIATE_TEST_SUITE_P(smoke_ReshapeCheck, ReshapeLayerTest,
 >         ::testing::Combine(
