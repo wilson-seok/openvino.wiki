@@ -69,6 +69,34 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 >         └── snippets
 > ```
 
+> ```
+> // Example of test class
+> namespace BehaviorTestsDefinitions {
+> class ExecutableNetworkBaseTest : public testing::WithParamInterface<BehaviorTestsUtils::InferRequestParams>,
+>                                   public CommonTestUtils::TestsCommon {
+> public:
+>     static std::string getTestCaseName(testing::TestParamInfo<BehaviorTestsUtils::InferRequestParams> obj) {
+>         std::string targetDevice;
+>         std::map<std::string, std::string> configuration;
+>         std::tie(targetDevice, configuration) = obj.param;
+>         std::ostringstream result;
+>         result << "targetDevice=" << targetDevice << "_";
+>         if (!configuration.empty()) {
+>             using namespace CommonTestUtils;
+>             result << "config=" << configuration;
+>         }
+>         return result.str();
+>     }
+> ......
+> ```
+
+> ```
+> // Example of test definition
+> TEST_P(ExecutableNetworkBaseTest, canLoadCorrectNetworkToGetExecutable) {
+>     ASSERT_NO_THROW(auto execNet = ie->LoadNetwork(cnnNet, targetDevice, configuration));
+> }
+> ```
+
 `gpu' folder consists of instances of common functional tests, single layer and subgraph tests.
 functional/plugin 
 
