@@ -1,16 +1,16 @@
 # Plugin specific functional Test
 
 ## Description
-Functional test is one of OpenVINO testing framework. It is used to verify public Inference Engine API. You can find high level description from https://github.com/openvinotoolkit/openvino/wiki/InferenceEngineTestsInfrastructure. Plugin tests are more dependent to plugin and it requires plugin runtime during the test. The test consists of several functional tests as below. If you are working on enabling new operation support in plugin, you need to check single layer test and add new test case.
-* Behavior test: Check basic behavior of plugin related IE API
-* Execution graph info: Check graph handling features of plugin
-* Low precision transformation: Check low precision transformation features in plugin
-* Single layer test: Check inference result of plugin about single op layer is same with result from ngraph reference function or not.
-* Subgraph test: Check inference result of plugin about combinations of single op layer
+Functional test is one of OpenVINO testing framework. It is used to verify public Inference Engine API. You can find high level description from https://github.com/openvinotoolkit/openvino/wiki/InferenceEngineTestsInfrastructure. The plugin specific functional tests are dependent on the corresponding plugin. The functional tests can be categorized to the mainly 5 types of tests as below.
+* Behavior test: Test basic behavior of plugin related IE API
+* Execution graph info: Test graph handling features of plugin
+* Low precision transformation: Test low precision transformation(int8 quantization) features in plugin
+* Single layer test: Test whether inference result of plugin about single op layer is same with result from ngraph reference function or not.
+* Subgraph test: Test inference result of plugin about combinations of single op layer
 
 
 ## Source folder structure
-Plugins Functional test folder structure are under {OPENVINO_ROOT}/src/tests/functional folder except Template plugin.
+The source codes needed for the functional test can be found under {OPENVINO_ROOT}/src/tests/functional folder except Template plugin(It is under {OPENVINO_ROOT}/doc/template_plugin/tests/functional).
 * Shared test classes folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
 > src/tests/functional/shared_test_classes
 * Shared folder has gtest main and common test definitions for all plugins.
