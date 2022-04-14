@@ -312,9 +312,32 @@ When you implement new op support in the plugin, you need to a single layer test
 > } // namespace GPULayerTestsDefinitions
 > ```
 
-3. Single layer test passes inferred result from plugin should be almost same with reference value under given threshold. There are two threshold - relative threshold and absolute threshold. 
+3. Single layer test has mainly 4 steps - `LoadNetwork()`, `GenerateInputs()`, `Infer()` and `Validate()`.
+
+> ```
+> // src/tests/functional/shared_test_classes/src/base/layer_test_utils.cpp
+> void LayerTestsCommon::Run() {
+> ......
+>     if (jmpRes == CommonTestUtils::JMP_STATUS::ok) {
+>         crashHandler->StartTimer();
+>         try {
+>             LoadNetwork();
+>             GenerateInputs();
+>             Infer();
+>             Validate();
+>             s.updateOPsStats(functionRefs, PassRate::Statuses::PASSED);
+>         }
+>         catch (const std::runtime_error &re) {
+>             s.updateOPsStats(functionRefs, PassRate::Statuses::FAILED);
+>             GTEST_FATAL_FAILURE_(re.what());
+> ......
+> ```
+
+* Single layer test is using ngraph function if target operation. It is defined in the test class and loaded to plugin in `LoadNetwork()`.
+* Input tensor for the single layer test is generated randomly with op corresponding condition in `GenerateInputs()`.
+* The test passes when inferred result from plugin should be almost same with reference value under given threshold. It executes in `Validate()`. Reference value is calculated by ngraph op reference code(`src/core/reference/include/ngraph/runtime/reference`). It is usually written with generic c++ math functions to get the result or combination of other ngraph op reference code.
+* There are two threshold - relative threshold and absolute threshold. Relative threshold is about relative difference between inferred result and reference value. Default value is 0.02(2%). Absolute threshold is about absolute difference. It is default turned off. Those threshold could be configured per each test class.
 >
-Relative threshold
 
 4. Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure. Rule of filtering test case is similar with gtest_filter and you need to add `.` before `*` to avoid ignoring the `*` in parsing.
 > src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
