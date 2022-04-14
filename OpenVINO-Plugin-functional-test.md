@@ -29,7 +29,7 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 >         └── src
 > ```
 
-* `shared_test_classes` folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
+* `shared_test_classes` folder has common layer test utilities, test classes of single layer and subgraph for all plugin tests. For example, `src/tests/functional/shared_test_classes/src/base/layer_test_utils.cpp` contains actual execution body(`Run()`) for single layer test under functional test.
 > ```
 > src/tests/functional/shared_test_classes
 > ├── CMakeLists.txt
@@ -97,7 +97,7 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 > }
 > ```
 
-`gpu' folder consists of instances of common functional tests, single layer and subgraph tests.
+`gpu` folder has instances of common functional tests, single layer and subgraph tests.
 
 > ```
 > src/tests/functional/plugin/
@@ -142,7 +142,7 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 >                 ReshapeLayerTest::getTestCaseName);
 > ```
 
-* GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation. There are 3 single layer tests in the folder of OpenVINO 2022.2 branch. They have layer test class and instance together in the file.
+* `single_layer_tests` in specific plugin folder has plugin specific tests. If test case instantiated from `shared_test_classes` doesn't work or have enough coverage on specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test. There are 3 single layer tests in the folder of OpenVINO 2022.2 branch. They have layer test class and instance together in the file. `convolution.cpp` has additional GPU convolution tests which provide more test coverage for GPU plugin in addition to convolution tests from `shared_test_classes`. `loop.cpp` and `tensor_iterator.cpp` are used instead of tests from `shared_test_classes`.
 > ```
 > src/tests/functional/plugin/gpu/single_layer_tests
 > ├── convolution.cpp
@@ -183,7 +183,12 @@ Functional test is using google gtest and you can use running options from gtest
 
 
 ## How to add a new single layer test
-When you implement new op support in the plugin, you need to a single layer test for the new op. Generally all operations which is supported by OpenVINO have test class in `src/tests/functional/shared_test_classes/include/shared_test_classes/single_layer`. You can use it or create new test class for specific plutin.
+When you implement new op support in the plugin, you need to a single layer test for the new op. Generally all operations supported by OpenVINO have test class in `src/tests/functional/shared_test_classes/include/shared_test_classes/single_layer`. You can use it or create new test class for specific plutin.
+
+* `shared_test_classes/include/single_layer_tests/[op_name].hpp` defines the common test fixture classes for the operations under test, which can be shared by all plugins. 
+* `plugin/shared/include/single_layer_tests/[op_name].hpp` defines the parameterized test cases which can be shared by all plugins. 
+* `plugin/[plugin_name]/shared_tests_instances/single_layer_tests/[op_name].cpp` declares the plugin specific test case instances with actual parameter values such as input shapes and required attributes.
+
 
 1. When you want to use test class from `shared_test_classes`, only test instance for new op under `src/tests/functional/plugin/gpu/shared_tests_instances/single_layer_tests` is required with file name of `_op_name_.cpp`.
 
