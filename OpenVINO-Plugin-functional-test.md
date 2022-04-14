@@ -98,7 +98,6 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 > ```
 
 `gpu' folder consists of instances of common functional tests, single layer and subgraph tests.
-functional/plugin 
 
 > ```
 > src/tests/functional/plugin/
@@ -181,6 +180,51 @@ Functional test is using google gtest and you can use running options from gtest
 > ```
 > $./gpuFuncTests --gtest_filter=*smoke* --gtest_output=xml:TEST-gpuFuncTests.xml
 > ```
+
+
+## How to add a new single layer test
+When you implement new op support in the plugin, you need to a single layer test for the new op. Generally all operations which is supported by OpenVINO have test class in `src/tests/functional/shared_test_classes/include/shared_test_classes/single_layer`. You can use it or create new test class for specific plutin.
+
+1. When you want to use test class from `shared_test_classes`, only test instance for new op under `src/tests/functional/plugin/gpu/shared_tests_instances/single_layer_tests` is required with file name of `_op_name_.cpp`.
+
+> ```
+> // Example of test instance - src/tests/functional/plugin/gpu/shared_tests_instances/single_layer_tests/concat.cpp
+> #include <vector>
+
+> #include "single_layer_tests/concat.hpp"
+> #include "common_test_utils/test_constants.hpp"
+
+> using namespace LayerTestsDefinitions;
+
+> namespace {
+
+> std::vector<int> axes = {-3, -2, -1, 0, 1, 2, 3};
+> std::vector<std::vector<std::vector<size_t>>> inShapes = {
+>         {{10, 10, 10, 10}},
+>         {{10, 10, 10, 10}, {10, 10, 10, 10}},
+>         {{10, 10, 10, 10}, {10, 10, 10, 10}, {10, 10, 10, 10}},
+>         {{10, 10, 10, 10}, {10, 10, 10, 10}, {10, 10, 10, 10}, {10, 10, 10, 10}},
+>         {{10, 10, 10, 10}, {10, 10, 10, 10}, {10, 10, 10, 10}, {10, 10, 10, 10}, {10, 10, 10, 10}}
+> };
+> std::vector<InferenceEngine::Precision> netPrecisions = {InferenceEngine::Precision::FP32,
+>                                                          InferenceEngine::Precision::FP16,
+>                                                          InferenceEngine::Precision::I64};
+
+
+> INSTANTIATE_TEST_SUITE_P(smoke_NoReshape, ConcatLayerTest,
+>                         ::testing::Combine(
+>                                 ::testing::ValuesIn(axes),
+>                                 ::testing::ValuesIn(inShapes),
+>                                 ::testing::ValuesIn(netPrecisions),
+>                                 ::testing::Values(InferenceEngine::Precision::UNSPECIFIED),
+>                                 ::testing::Values(InferenceEngine::Precision::UNSPECIFIED),
+>                                 ::testing::Values(InferenceEngine::Layout::ANY),
+>                                 ::testing::Values(InferenceEngine::Layout::ANY),
+>                                 ::testing::Values(CommonTestUtils::DEVICE_GPU)),
+>                         ConcatLayerTest::getTestCaseName);
+> }  // namespace
+> ```
+
 
 Each test case could be listed in skip test config. For example, specific test case could fail until new feature implementation. Then we can add it into the skip test config and make overall test performed without failure. Rule of filtering test case is similar with gtest_filter and you need to add `.` before `*` to avoid ignoring the `*` in parsing.
 > src/tests/functional/plugin/gpu/shared_tests_instances/skip_tests_config.cpp
