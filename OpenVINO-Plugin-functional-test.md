@@ -29,7 +29,7 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 >         └── src
 > ```
 
-* `shared_test_classes` folder has common layer test utilities, test classes of single layer and subgraph for all plugin tests. For example, `src/tests/functional/shared_test_classes/src/base/layer_test_utils.cpp` contains actual execution body(`Run()`) for single layer test under functional test.
+* `shared_test_classes` folder has common layer test utilities, test classes of single layer and subgraph for all plugin tests. For example, `src/tests/functional/shared_test_classes/src/base/layer_test_utils.cpp` contains actual execution body(`LayerTestsCommon::Run()`) for single layer test under functional test.
 > ```
 > src/tests/functional/shared_test_classes
 > ├── CMakeLists.txt
