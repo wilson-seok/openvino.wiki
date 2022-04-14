@@ -14,19 +14,19 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 
 > ```
 > src/tests/
-> +-- functional
->     +-- plugin
->     ¦   +-- CMakeLists.txt
->     ¦   +-- conformance
->     ¦   +-- cpu
->     ¦   +-- gna
->     ¦   +-- gpu
->     ¦   +-- myriad
->     ¦   +-- shared
->     +-- shared_test_classes
->         +-- CMakeLists.txt
->         +-- include
->         +-- src
+> └── functional
+>     ├── plugin
+>     │   ├── CMakeLists.txt
+>     │   ├── conformance
+>     │   ├── cpu
+>     │   ├── gna
+>     │   ├── gpu
+>     │   ├── myriad
+>     │   └── shared
+>     └── shared_test_classes
+>         ├── CMakeLists.txt
+>         ├── include
+>         └── src
 > ```
 
 * `shared_test_classes` folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
@@ -57,24 +57,50 @@ functional/plugin
 
 > ```
 > src/tests/functional/plugin/
-> +-- gpu
-> ¦   +-- behavior
-> ¦   +-- CMakeLists.txt
-> ¦   +-- concurrency
-> ¦   +-- dynamic_tests
-> ¦   +-- remote_blob_tests
-> ¦   +-- shared_tests_instances
-> ¦   +-- single_layer_tests
-> ¦   +-- subgraph_tests
+├── gpu
+│   ├── behavior
+│   ├── CMakeLists.txt
+│   ├── concurrency
+│   ├── dynamic_tests
+│   ├── remote_blob_tests
+│   ├── shared_tests_instances
+│   ├── single_layer_tests
+│   └── subgraph_tests
 > ```
 
 * It is test case instances of shared_test_classes for GPU plugin test. If you want to add more test cases of some op single layer test using shared_test_classes, you can add them here.
 > ```
 > src/tests/functional/plugin/gpu/shared_tests_instances
+> ├── behavior
+> ├── core_config.cpp
+> ├── execution_graph_info
+> ├── low_precision_transformations
+> ├── multi
+> ├── single_layer_tests
+> ├── skip_tests_config.cpp
+> └── subgraph_tests
+> // Example of test case instance
+> INSTANTIATE_TEST_SUITE_P(smoke_ReshapeCheck, ReshapeLayerTest,
+>         ::testing::Combine(
+>                 ::testing::Values(true),
+>                 ::testing::ValuesIn(netPrecisions),
+>                 ::testing::Values(InferenceEngine::Precision::UNSPECIFIED),
+>                 ::testing::Values(InferenceEngine::Precision::UNSPECIFIED),
+>                 ::testing::Values(InferenceEngine::Layout::ANY),
+>                 ::testing::Values(InferenceEngine::Layout::ANY),
+>                 ::testing::Values(std::vector<size_t>({10, 10, 10, 10})),
+>                 ::testing::Values(std::vector<int64_t>({10, 0, 100})),
+>                 ::testing::Values(CommonTestUtils::DEVICE_GPU),
+>                 ::testing::Values(std::map<std::string, std::string>({}))),
+>                 ReshapeLayerTest::getTestCaseName);
 > ```
+
 * GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation.
 > ```
 > src/tests/functional/plugin/gpu/single_layer_tests
+├── convolution.cpp
+├── loop.cpp
+└── tensor_iterator.cpp
 > ```
 * Conformance test executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
 > ```
