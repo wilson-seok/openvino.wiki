@@ -29,16 +29,16 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 >         +-- src
 > ```
 
-* Shared test classes folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
+* `shared_test_classes` folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
 > ```
 > src/tests/functional/shared_test_classes
 > ```
-* Shared folder has gtest main and common test definitions for all plugins.
+* `shared` folder has gtest main and common test definitions for all plugins.
 > ```
 > src/tests/functional/plugin/shared
 > ```
 
-GPU plugin folder consists of instances of common functional tests, single layer and subgraph tests.
+`gpu' folder consists of instances of common functional tests, single layer and subgraph tests.
 * It is test case instances of shared_test_classes for GPU plugin test. If you want to add more test cases of some op single layer test using shared_test_classes, you can add them here.
 > ```
 > src/tests/functional/plugin/gpu/shared_tests_instances
