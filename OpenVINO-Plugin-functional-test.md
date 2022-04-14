@@ -35,10 +35,30 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 > ```
 * `shared` folder has gtest main and common test definitions for all plugins.
 > ```
-> src/tests/functional/plugin/shared
+> src/tests/functional/plugin/
+> +-- shared
+>     +-- CMakeLists.txt
+>     +-- include
+>     +-- models
+>     +-- src
 > ```
 
 `gpu' folder consists of instances of common functional tests, single layer and subgraph tests.
+functional/plugin 
+
+> ```
+> src/tests/functional/plugin/
+> +-- gpu
+> ¦   +-- behavior
+> ¦   +-- CMakeLists.txt
+> ¦   +-- concurrency
+> ¦   +-- dynamic_tests
+> ¦   +-- remote_blob_tests
+> ¦   +-- shared_tests_instances
+> ¦   +-- single_layer_tests
+> ¦   +-- subgraph_tests
+> ```
+
 * It is test case instances of shared_test_classes for GPU plugin test. If you want to add more test cases of some op single layer test using shared_test_classes, you can add them here.
 > ```
 > src/tests/functional/plugin/gpu/shared_tests_instances
