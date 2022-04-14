@@ -32,6 +32,15 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 * `shared_test_classes` folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
 > ```
 > src/tests/functional/shared_test_classes
+> ├── CMakeLists.txt
+> ├── include
+> │   └── shared_test_classes
+> └── src
+>     ├── base
+>     ├── precomp.hpp
+>     ├── report
+>     ├── single_layer
+>     └── subgraph
 > ```
 * `shared` folder has gtest main and common test definitions for all plugins.
 > ```
@@ -64,10 +73,13 @@ functional/plugin
 > src/tests/functional/plugin/gpu/shared_tests_instances
 > ```
 * GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation.
+> ```
 > src/tests/functional/plugin/gpu/single_layer_tests
+> ```
 * Conformance test executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
+> ```
 > src/tests/functional/plugin/conformance
-
+> ```
 
 ## How to run
 Functional test is using google gtest and you can use running options from gtest.
