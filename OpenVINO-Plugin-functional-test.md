@@ -11,6 +11,24 @@ Functional test is one of OpenVINO testing framework. It is used to verify publi
 
 ## Source folder structure
 The source codes needed for the functional test can be found under {OPENVINO_ROOT}/src/tests/functional folder except Template plugin(It is under {OPENVINO_ROOT}/doc/template_plugin/tests/functional).
+
+> ```
+> src/tests/
+> +-- functional
+>     +-- plugin
+>     ¦   +-- CMakeLists.txt
+>     ¦   +-- conformance
+>     ¦   +-- cpu
+>     ¦   +-- gna
+>     ¦   +-- gpu
+>     ¦   +-- myriad
+>     ¦   +-- shared
+>     +-- shared_test_classes
+>         +-- CMakeLists.txt
+>         +-- include
+>         +-- src
+> ```
+
 * Shared test classes folder is common test classes for all plugins. It consists of common layer test utilities, test classes of single layer and subgraph. If the shared_test_classes doesn't satisfy test criteria of specific plugin, the specific plugin has own single layer test classes in separated folder under plugin test'
 > src/tests/functional/shared_test_classes
 * Shared folder has gtest main and common test definitions for all plugins.
