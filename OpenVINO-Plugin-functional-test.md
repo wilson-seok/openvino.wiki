@@ -42,14 +42,31 @@ The source codes needed for the functional test can be found under {OPENVINO_ROO
 >     ├── single_layer
 >     └── subgraph
 > ```
-* `shared` folder has gtest main and common test definitions for all plugins.
+* `shared` folder has gtest main, test definitions and classes of plugin functional test for all plugins except `single_layer_tests` and `subgraph_test`. Only test definition of both `single_layer_tests` and `subgraph_test` are located here and test classes are in `shared_test_classes`.
 > ```
 > src/tests/functional/plugin/
-> +-- shared
->     +-- CMakeLists.txt
->     +-- include
->     +-- models
->     +-- src
+> └── shared
+>     ├── CMakeLists.txt
+>     ├── include
+>     │   ├── base
+>     │   ├── behavior
+>     │   ├── execution_graph_tests
+>     │   ├── low_precision_transformations
+>     │   ├── multi
+>     │   ├── onnx
+>     │   ├── single_layer_tests
+>     │   ├── snippets
+>     │   └── subgraph_tests
+>     ├── models
+>     └── src
+>         ├── behavior
+>         ├── execution_graph_tests
+>         ├── low_precision_transformations
+>         ├── main.cpp
+>         ├── onnx
+>         ├── precomp.hpp
+>         ├── single_layer_tests
+>         └── snippets
 > ```
 
 `gpu' folder consists of instances of common functional tests, single layer and subgraph tests.
@@ -68,7 +85,7 @@ functional/plugin
 >     └── subgraph_tests
 > ```
 
-* It is test case instances of shared_test_classes for GPU plugin test. If you want to add more test cases of some op single layer test using shared_test_classes, you can add them here.
+* It is test case instances of `shared_test_classes` for GPU plugin test. If you want to add more test cases of some op single layer test using `shared_test_classes`, you can add them here.
 > ```
 > src/tests/functional/plugin/gpu/shared_tests_instances
 > ├── behavior
@@ -98,12 +115,12 @@ functional/plugin
 >                 ReshapeLayerTest::getTestCaseName);
 > ```
 
-* GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation.
+* GPU specific single layer tests are located in separate folder. They were added when tests from shared_test_classes have not enough coverage or cannot run on GPU plugin due to device limitation. There are 3 single layer tests in the folder of OpenVINO 2022.2 branch. They have layer test class and instance together in the file.
 > ```
 > src/tests/functional/plugin/gpu/single_layer_tests
-├── convolution.cpp
-├── loop.cpp
-└── tensor_iterator.cpp
+> ├── convolution.cpp
+> ├── loop.cpp
+> └── tensor_iterator.cpp
 > ```
 * Conformance test executes single operation/subgraph tests(IR files) which are parsed from real models (OMZ, DL Benchmark scopes) and reports coverage of op on specific plugin. For more details, please refer https://github.com/openvinotoolkit/openvino/wiki/Operation-Conformance-tests
 > ```
